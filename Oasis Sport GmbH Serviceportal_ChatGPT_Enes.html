@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f4">
+  <title>Service & Hilfe | Oasis Sport</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f8f4;
+      --surface: #fff;
+      --surface-soft: #edf4ec;
+      --ink: #172820;
+      --muted: #63746a;
+      --green: #086137;
+      --green-dark: #064928;
+      --lime: #b9e95d;
+      --line: #dce6dc;
+      --shadow: 0 16px 42px rgba(13, 55, 33, .09);
+      --radius: 18px;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111b16;
+      --surface: #1b2921;
+      --surface-soft: #24362a;
+      --ink: #edf5ee;
+      --muted: #adbbb0;
+      --green: #72d69a;
+      --green-dark: #a5eabc;
+      --lime: #c8ef79;
+      --line: #33483a;
+      --shadow: 0 16px 42px rgba(0, 0, 0, .24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background .2s, color .2s;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { padding: 18px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 850; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 14px; background: var(--green); color: white; font-size: 22px;
+      box-shadow: 0 7px 17px rgba(8, 97, 55, .2);
+    }
+    .brand-name { font-size: 19px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 650; }
+    .nav-links a:hover { color: var(--green); }
+    .theme-btn, .icon-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      border-radius: 12px; min-height: 42px; padding: 8px 12px; cursor: pointer;
+    }
+    .hero {
+      position: relative; overflow: hidden; margin-top: 14px; padding: clamp(34px, 6vw, 68px);
+      border-radius: 28px; color: #fff; background:
+        radial-gradient(circle at 82% 20%, rgba(185,233,93,.27), transparent 25%),
+        linear-gradient(120deg, #064928, #087345 70%, #0d8150);
+      box-shadow: var(--shadow);
+    }
+    .hero:after {
+      content: "↗"; position: absolute; right: 7%; bottom: -76px; font-size: 270px;
+      line-height: 1; font-weight: 900; opacity: .075; transform: rotate(12deg);
+    }
+    .eyebrow { color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 680px; margin: 12px 0 14px; font-size: clamp(36px, 6vw,  sixty); font-size: clamp(36px, 6vw, 60px); line-height: 1.03; letter-spacing: -.055em; }
+    .hero p { max-width: 590px; margin: 0; color: #e0eee4; font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 46px; padding: 11px 17px; border: 0; border-radius: 12px;
+      background: var(--lime); color: #17321e; text-decoration: none; font-weight: 800;
+      cursor: pointer; transition: transform .18s, filter .18s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .btn.ghost { border: 1px solid rgba(255,255,255,.34); background: rgba(255,255,255,.1); color: #fff; }
+    main { padding-bottom: 64px; }
+    section { margin-top: 60px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 22px; }
+    h2 { margin: 0; font-size: clamp(25px, 4vw, 34px); line-height: 1.15; letter-spacing: -.04em; }
+    .section-head p { max-width: 560px; margin: 8px 0 0; color: var(--muted); }
+    .searchbox {
+      display: flex; align-items: center; gap: 10px; width: min(420px, 100%);
+      padding: 0 15px; border: 1px solid var(--line); border-radius: 14px;
+      background: var(--surface); box-shadow: 0 4px 14px rgba(0,0,0,.025);
+    }
+    .searchbox input { width: 100%; min-height: 48px; border: 0; outline: 0; background: transparent; color: var(--ink); }
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .category {
+      display: flex; align-items: center; gap: 14px; min-height: 100px; padding: 17px;
+      border: 1px solid var(--line); border-radius: 16px; color: var(--ink);
+      background: var(--surface); text-align: left; cursor: pointer;
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .category:hover, .category.active { transform: translateY(-2px); border-color: var(--green); box-shadow: var(--shadow); }
+    .category.active { background: var(--surface-soft); }
+    .category-icon { width: 47px; height: 47px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 14px; background: var(--surface-soft); font-size: 23px; }
+    .category strong { display: block; font-size: 15px; }
+    .category small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .faq-list { display: grid; gap: 9px; margin-top: 20px; }
+    details.faq { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+    details.faq[hidden] { display: none; }
+    .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 17px 19px; cursor: pointer; font-weight: 730; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary:after { content: "+"; color: var(--green); font-size: 23px; font-weight: 500; }
+    .faq[open] summary:after { content: "−"; }
+    .answer { padding: 0 19px 18px; color: var(--muted); }
+    .answer p { margin: 0 0 9px; }
+    .answer a { color: var(--green); font-weight: 700; }
+    .empty { color: var(--muted); padding: 18px; }
+    .help-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; }
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+    .panel-pad { padding: 24px; }
+    .panel p { color: var(--muted); }
+    .chat-head { display: flex; align-items: center; gap: 12px; padding: 17px 20px; background: var(--surface-soft); border-bottom: 1px solid var(--line); }
+    .bot-avatar { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; background: var(--green); color: white; font-size: 23px; }
+    .bot-avatar:after { content: ""; position: absolute; width: 7px; height: 7px; right: 4px; bottom: 4px; border-radius: 50%; background: var(--lime); border: 2px solid var(--green); }
+    .chat-head small { display: block; color: var(--muted); }
+    .chat-log { height: 290px; overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .bubble { max-width: 88%; padding: 11px 13px; border-radius: 14px 14px 14px 4px; background: var(--surface-soft); font-size: 14px; white-space: pre-wrap; }
+    .bubble.user { align-self: flex-end; color: #fff; background: var(--green); border-radius: 14px 14px 4px 14px; }
+    .suggestions { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 16px 13px; }
+    .suggestion { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); padding: 7px 10px; cursor: pointer; font-size: 12px; }
+    .chat-form { display: flex; gap: 8px; padding: 13px; border-top: 1px solid var(--line); }
+    .chat-form input { min-width: 0; flex: 1; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); color: var(--ink); outline-color: var(--green); }
+    .send { width: 44px; border: 0; border-radius: 11px; background: var(--green); color: white; cursor: pointer; font-size: 18px; }
+    .contact-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 100%; background: linear-gradient(145deg, var(--surface), var(--surface-soft)); }
+    .contact-icon { font-size: 32px; }
+    .contact-card .btn { align-self: flex-start; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .step-card { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+    .step-art { display: grid; place-items: center; min-height: 130px; background: var(--surface-soft); font-size: 51px; }
+    .step-copy { padding: 16px; }
+    .step-copy h3 { margin: 0 0 5px; font-size: 16px; }
+    .step-copy p { margin: 0; color: var(--muted); font-size: 14px; }
+    .guide-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 13px; }
+    .guide-controls button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 13px; border-radius: 10px; cursor: pointer; }
+    .guide-controls button:disabled { opacity: .45; cursor: not-allowed; }
+    .guide-controls span { color: var(--muted); font-size: 13px; }
+    .video-card { display: flex; align-items: center; gap: 15px; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .play { width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--green); color: white; font-size: 20px; cursor: pointer; }
+    .video-card p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+    .video-stage { display: none; margin-top: 12px; padding: 22px; border-radius: 14px; text-align: center; color: white; background: var(--green-dark); }
+    .video-stage.show { display: block; animation: pop .25s ease-out; }
+    .video-illustration { font-size: 56px; display: block; animation: float 1.2s ease-in-out infinite alternate; }
+    footer { padding: 26px 0 34px; color: var(--muted); border-top: 1px solid var(--line); font-size: 13px; }
+    footer .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    :focus-visible { outline: 3px solid #96ca4b; outline-offset: 3px; }
+    @keyframes float { to { transform: translateY(-8px) rotate(-3deg); } }
+    @keyframes pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .help-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .section-head { align-items: stretch; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 26px, 1120px); }
+      .hero { border-radius: 20px; padding: 30px 22px; }
+      .category-grid { grid-template-columns: 1fr; }
+      .category { min-height: 84px; }
+      .panel-pad { padding: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Oasis Sport – Startseite">
+        <span class="brand-mark" aria-hidden="true">O</span><span class="brand-name">OASIS <span style="color:var(--green)">SPORT</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#faq">Häufige Fragen</a><a href="#assistent">Service-Assistent</a><a href="#anleitungen">Anleitungen</a><a href="#kontakt">Kontakt</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Darstellung wechseln">☾ <span class="theme-label">Dunkel</span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow">Oasis Sport · Servicebereich</div>
+      <h1 id="hero-title">Damit du in Bewegung bleibst.</h1>
+      <p>Antworten zu Bestellung, Lieferung und Produkten – schnell gefunden und verständlich erklärt.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#faq">Antworten finden <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="#assistent">Assistent starten <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <div><h2 id="faq-title">Wie können wir helfen?</h2><p>Wähle ein Thema oder suche direkt nach einem Stichwort.</p></div>
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="faqSearch" type="search" placeholder="Frage oder Stichwort suchen…" aria-label="FAQs durchsuchen"></label>
+      </div>
+      <div class="category-grid" id="categoryGrid" aria-label="FAQ-Kategorien"></div>
+      <div class="faq-list" id="faqList" aria-live="polite"></div>
+    </section>
+
+    <section id="assistent" aria-labelledby="assistant-title">
+      <div class="section-head">
+        <div><h2 id="assistant-title">Der Oasis Service-Assistent</h2><p>Beschreibe dein Anliegen. Der Assistent schlägt passende nächste Schritte vor.</p></div>
+      </div>
+      <div class="help-grid">
+        <div class="panel" aria-label="Chat mit dem Service-Assistenten">
+          <div class="chat-head"><div class="bot-avatar" aria-hidden="true">🤖</div><div><strong>Oasis Bot</strong><small>Digitale Hilfe · jederzeit verfügbar</small></div></div>
+          <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="bubble">Hallo! Wobei kann ich helfen? Du kannst zum Beispiel nach deiner Lieferung, einer Rücksendung oder einer Rechnung fragen.</div>
+          </div>
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion" type="button">Wo ist mein Paket?</button>
+            <button class="suggestion" type="button">Artikel zurücksenden</button>
+            <button class="suggestion" type="button">Zahlung & Rechnung</button>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" autocomplete="off" placeholder="Nachricht eingeben…" aria-label="Nachricht eingeben">
+            <button class="send" type="submit" aria-label="Nachricht senden">➤</button>
+          </form>
+        </div>
+        <div class="panel contact-card" id="kontakt">
+          <div class="panel-pad">
+            <div class="contact-icon" aria-hidden="true">🎫</div>
+            <h2 style="font-size:24px;margin-top:12px">Noch keine Lösung gefunden?</h2>
+            <p>Schick uns dein Anliegen über das Kontaktformular. Hilfreich sind deine Bestellnummer und eine kurze Beschreibung des Problems.</p>
+            <p>Bei technischen Fragen ergänze bitte Modell und Artikelnummer, sofern vorhanden.</p>
+            <a class="btn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=qUDQzrBxlkidHFVEqIV7MJXyGjCeNkVGvE2RyAFHak1URFVYM1ZaQ0JTQ04yM0NBQUJGQVBRVkM2VS4u" target="_blank" rel="noopener noreferrer">Kontaktformular öffnen ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="anleitungen" aria-labelledby="guide-title">
+      <div class="section-head">
+        <div><h2 id="guide-title">Digitale Mini-Handbücher</h2><p>Kurze, praktische Schrittfolgen für typische Produktfragen.</p></div>
+      </div>
+      <div class="panel panel-pad">
+        <div class="steps" id="guideSteps"></div>
+        <div class="guide-controls">
+          <button id="prevStep" type="button">← Zurück</button>
+          <span id="stepCount" aria-live="polite"></span>
+          <button id="nextStep" type="button">Weiter →</button>
+        </div>
+      </div>
+      <div style="height:16px"></div>
+      <div class="video-card">
+        <button class="play" id="videoPlay" type="button" aria-label="Animierte Anleitung starten">▶</button>
+        <div><strong>Mini-Anleitung: Fitnessband sicher prüfen</strong><p>Eine kurze animierte Erinnerung an die wichtigsten Prüfschritte vor dem Training.</p></div>
+      </div>
+      <div class="video-stage" id="videoStage" aria-live="polite">
+        <span class="video-illustration" id="videoIllustration" aria-hidden="true">🧘</span>
+        <strong id="videoCaption">Prüfe das Band auf Risse und Abnutzung.</strong>
+        <div class="guide-controls" style="max-width:360px;margin:15px auto 0">
+          <button id="videoPrev" type="button">← Zurück</button><span id="videoCount"></span><button id="videoNext" type="button">Weiter →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Oasis Sport GmbH · Service</span><a href="#faq">Zurück nach oben ↑</a></div></footer>
+
+  <script>
+    // FAQ-Inhalte: Musterantworten, bitte vor Veröffentlichung an eure Richtlinien anpassen.
+    const categories = [
+      { id:"shipping", icon:"🚚", name:"Versand & Lieferung", desc:"Lieferzeiten, Versandkosten und Paketverfolgung" },
+      { id:"returns", icon:"↩️", name:"Retouren & Rückerstattung", desc:"Rücksendung, Erstattung und Umtausch" },
+      { id:"payment", icon:"💳", name:"Bezahlung & Rechnungen", desc:"Zahlungsarten und Rechnungsfragen" },
+      { id:"products", icon:"📦", name:"Produkte & Verfügbarkeit", desc:"Sortiment, Größen und Produktinfos" },
+      { id:"warranty", icon:"🛡️", name:"Reklamationen & Ware", desc:"Beschädigte oder fehlerhafte Artikel" },
+      { id:"account", icon:"👤", name:"Kundenkonto & Anmeldung", desc:"Konto, Passwort und Bestellungen" },
+      { id:"other", icon:"💬", name:"Sonstige Fragen", desc:"Weitere Anliegen und Kontakt" }
+    ];
+    const faqs = [
+      {c:"shipping",q:"Wie lange dauert die Lieferung meiner Bestellung?",a:"Die voraussichtliche Lieferzeit wird im Bestellprozess und in der Bestellbestätigung angezeigt. Sobald dein Paket versendet wurde, erhältst du – sofern verfügbar – eine Versandbenachrichtigung mit Sendungsverfolgung. An Wochenenden und Feiertagen kann sich die Zustellung verschieben."},
+      {c:"shipping",q:"Wie kann ich meine Bestellung verfolgen?",a:"Öffne den Link zur Sendungsverfolgung in deiner Versandbestätigung. Falls du kein Kundenkonto hast, ist der Link in der Regel auch ohne Anmeldung nutzbar. Prüfe bei ausbleibender E-Mail bitte deinen Spam-Ordner."},
+      {c:"shipping",q:"Kann ich meine Lieferadresse nachträglich ändern?",a:"Wenn die Bestellung noch nicht versendet wurde, kann eine Änderung eventuell noch möglich sein. Melde dich so bald wie möglich über das Kontaktformular und gib deine Bestellnummer sowie die gewünschte Adresse an. Nach Übergabe an den Versanddienstleister lässt sich die Adresse meist nicht mehr ändern."},
+      {c:"returns",q:"Wie kann ich einen Artikel zurücksenden?",a:"Verpacke den Artikel transportsicher und nutze die für deine Bestellung geltenden Rücksendeinformationen. Lege nach Möglichkeit deine Bestellnummer oder einen Lieferschein bei. Die konkreten Rückgabebedingungen und Fristen findest du in den Informationen zu deiner Bestellung."},
+      {c:"returns",q:"Wie lange dauert es, bis mein Geld zurückerstattet wird?",a:"Nach Eingang und Bearbeitung der Rücksendung veranlassen wir die Rückerstattung über die ursprüngliche Zahlungsart, soweit dies möglich ist. Die anschließende Anzeige auf deinem Konto hängt auch von Zahlungsanbieter und Bank ab. Bei Rückfragen nenne bitte deine Bestellnummer."},
+      {c:"returns",q:"Kann ich mehrere Artikel aus einer Bestellung zurücksenden?",a:"Ja, in der Regel kannst du mehrere Artikel gemeinsam zurückschicken. Achte darauf, die Artikel eindeutig deiner Bestellung zuzuordnen und die Rücksendehinweise zu beachten. Bei getrennten Rücksendungen kann die Bearbeitung jeweils separat erfolgen."},
+      {c:"payment",q:"Welche Zahlungsmöglichkeiten gibt es?",a:"Die aktuell verfügbaren Zahlungsarten werden dir im Checkout angezeigt. Welche Optionen erscheinen, kann von Bestellung und Zahlungsanbieter abhängen. Verbindlich ist die Auswahl, die du beim Abschluss deiner Bestellung siehst."},
+      {c:"payment",q:"Wo finde ich meine Rechnung?",a:"Prüfe zunächst deine Bestell- oder Versand-E-Mails sowie dein Kundenkonto, falls du mit einem Konto bestellt hast. Wenn du die Rechnung nicht findest, kontaktiere uns mit Bestellnummer und der E-Mail-Adresse, die du bei der Bestellung verwendet hast."},
+      {c:"payment",q:"Was kann ich tun, wenn meine Zahlung fehlgeschlagen ist?",a:"Prüfe, ob deine Zahlungsdaten korrekt sind und ob dein Zahlungsanbieter die Transaktion bestätigt hat. Vermeide mehrere parallele Bestellungen, wenn unklar ist, ob die Zahlung durchging. Wende dich mit Bestellnummer und Fehlermeldung an den Kundenservice."},
+      {c:"products",q:"Wie kann ich herausfinden, ob ein Produkt verfügbar ist?",a:"Der aktuelle Verfügbarkeitsstatus wird auf der jeweiligen Produktseite angezeigt. Verfügbarkeiten können sich ändern; maßgeblich ist der Stand während des Bestellvorgangs."},
+      {c:"products",q:"Wo finde ich Informationen zu einem Produkt?",a:"Produktdetails wie Material, Maße, Funktionen und Pflegehinweise findest du auf der Produktseite. Wenn eine wichtige Information fehlt, sende uns den Produktnamen oder die Artikelnummer über das Kontaktformular."},
+      {c:"warranty",q:"Was mache ich, wenn ein Artikel beschädigt angekommen ist?",a:"Bitte fotografiere die beschädigte Verpackung und den Artikel und melde dich zeitnah über das Kontaktformular. Füge deine Bestellnummer und eine kurze Beschreibung bei. Bewahre Verpackung und Artikel bis zur Klärung auf."},
+      {c:"warranty",q:"Was passiert, wenn ich einen falschen Artikel erhalten habe?",a:"Vergleiche den gelieferten Artikel mit deiner Bestellbestätigung und kontaktiere uns mit Bestellnummer sowie Fotos des erhaltenen Artikels und Etiketts. Wir prüfen den Fall und informieren dich über die nächsten Schritte."},
+      {c:"account",q:"Wie kann ich ein Kundenkonto erstellen?",a:"Wähle auf der Website die Konto- oder Anmeldeoption und folge den angezeigten Schritten. Verwende eine E-Mail-Adresse, auf die du Zugriff hast, damit du wichtige Bestellinformationen erhalten kannst."},
+      {c:"account",q:"Ich habe mein Passwort vergessen. Was kann ich tun?",a:"Nutze auf der Anmeldeseite die Funktion zum Zurücksetzen des Passworts. Folge dem Link in der E-Mail. Wenn keine Nachricht eintrifft, prüfe den Spam-Ordner und ob du die richtige E-Mail-Adresse eingegeben hast."},
+      {c:"account",q:"Wie kann ich meine Bestellung verwalten?",a:"Wenn du mit Kundenkonto bestellt hast, findest du verfügbare Bestelldetails nach der Anmeldung im Konto. Bei einer Gastbestellung nutze die Links in deinen Bestell-E-Mails oder kontaktiere uns mit deiner Bestellnummer."},
+      {c:"other",q:"Wie kann ich den Kundenservice kontaktieren?",a:"Nutze das Kontaktformular auf dieser Seite und beschreibe dein Anliegen möglichst konkret. Mit Bestellnummer, Artikelnummer und gegebenenfalls Fotos kann das Team deine Anfrage leichter zuordnen."},
+      {c:"other",q:"Wo erfahre ich, ob meine Supportanfrage eingegangen ist?",a:"Nach dem Absenden sollte das Formular eine Bestätigung anzeigen oder eine Eingangsbestätigung versenden. Prüfe auch den Spam-Ordner. Falls du keine Bestätigung erhalten hast, sende die Anfrage nicht mehrfach direkt hintereinander, sondern kontaktiere uns mit den verfügbaren Angaben."}
+    ];
+
+    const grid = document.getElementById("categoryGrid");
+    const faqList = document.getElementById("faqList");
+    const search = document.getElementById("faqSearch");
+    let activeCategory = "all";
+
+    function renderCategories() {
+      const all = [{id:"all",icon:"✦",name:"Alle Fragen",desc:"Alle Themen im Überblick"}, ...categories];
+      grid.innerHTML = all.map(cat => `
+        <button class="category ${cat.id === activeCategory ? "active" : ""}" type="button" data-category="${cat.id}" aria-pressed="${cat.id === activeCategory}">
+          <span class="category-icon" aria-hidden="true">${cat.icon}</span>
+          <span><strong>${cat.name}</strong><small>${cat.desc}</small></span>
+        </button>`).join("");
+      grid.querySelectorAll(".category").forEach(button => button.addEventListener("click", () => {
+        activeCategory = button.dataset.category; renderCategories(); renderFaqs();
+      }));
+    }
+    function renderFaqs() {
+      const term = search.value.trim().toLocaleLowerCase("de");
+      const found = faqs.filter(item =>
+        (activeCategory === "all" || item.c === activeCategory) &&
+        (item.q + " " + item.a).toLocaleLowerCase("de").includes(term)
+      );
+      faqList.innerHTML = found.length ? found.map(item => `
+        <details class="faq"><summary>${item.q}</summary><div class="answer"><p>${item.a}</p></div></details>`).join("")
+        : `<div class="empty">Keine passenden Fragen gefunden. Versuche einen anderen Suchbegriff oder nutze den Service-Assistenten.</div>`;
+    }
+    search.addEventListener("input", renderFaqs);
+    renderCategories(); renderFaqs();
+
+    // Modus bleibt auf diesem Gerät gespeichert.
+    const root = document.documentElement, themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("oasis-theme");
+    if (savedTheme) root.dataset.theme = savedTheme;
+    function updateThemeButton() {
+      const dark = root.dataset.theme === "dark";
+      themeToggle.innerHTML = `${dark ? "☀" : "☾"} <span class="theme-label">${dark ? "Hell" : "Dunkel"}</span>`;
+      themeToggle.setAttribute("aria-label", dark ? "Hellen Modus einschalten" : "Dunklen Modus einschalten");
+    }
+    updateThemeButton();
+    themeToggle.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("oasis-theme", root.dataset.theme);
+      updateThemeButton();
+    });
+
+    // Regelbasierter Assistent, ohne externe API.
+    const chatLog = document.getElementById("chatLog"), chatInput = document.getElementById("chatInput");
+    function addBubble(text, who = "bot") {
+      const node = document.createElement("div");
+      node.className = "bubble" + (who === "user" ? " user" : "");
+      node.textContent = text;
+      chatLog.appendChild(node); chatLog.scrollTop = chatLog.scrollHeight;
+    }
+    function getReply(text) {
+      const t = text.toLocaleLowerCase("de");
+      if (/paket|liefer|versand|sendung|tracking/.test(t))
+        return "Zur Lieferung: Öffne bitte den Sendungsverfolgungslink in deiner Versandbestätigung. Ist dort seit mehreren Werktagen keine Aktualisierung zu sehen, teile uns über das Kontaktformular deine Bestellnummer mit. Wurde dein Paket schon versendet?";
+      if (/retour|zurück|rückgabe|rückerstatt|umtausch/.test(t))
+        return "Für eine Rücksendung beachte bitte die Rücksendeinformationen deiner Bestellung und verpacke den Artikel transportsicher. Geht es dir um die Rücksendung selbst oder wartest du auf eine Erstattung?";
+      if (/rechnung|zahlung|bezahlen|bezahlt|paypal|karte|fehlgeschlagen/.test(t))
+        return "Die verfügbaren Zahlungsarten siehst du im Checkout. Deine Rechnung findest du möglicherweise in der Bestell-E-Mail oder im Kundenkonto. Betrifft deine Frage eine Rechnung oder eine fehlgeschlagene Zahlung?";
+      if (/beschäd|kaputt|defekt|falsch|reklam|mangel/.test(t))
+        return "Das tut uns leid. Bitte halte deine Bestellnummer und – falls möglich – Fotos des Artikels bereit. Über das Kontaktformular kann das Team den Fall prüfen. Ist der Artikel beschädigt angekommen oder ist während der Nutzung ein Problem aufgetreten?";
+      if (/konto|anmeld|passwort|login/.test(t))
+        return "Bei einem vergessenen Passwort kannst du auf der Anmeldeseite die Funktion zum Zurücksetzen verwenden. Prüfe anschließend auch den Spam-Ordner. Geht es um dein Passwort oder um eine Bestellung im Kundenkonto?";
+      if (/produkt|größe|groesse|verfüg|verfueg|artikelnummer/.test(t))
+        return "Verfügbarkeit und Produktdetails stehen auf der jeweiligen Produktseite. Wenn eine Angabe fehlt, sende dem Team Produktname oder Artikelnummer über das Kontaktformular. Um welches Produkt geht es?";
+      if (/mensch|person|mitarbeiter|kontakt|hilfe|ticket|nicht geholfen/.test(t))
+        return "Für eine persönliche Prüfung nutze bitte das Kontaktformular. Nenne Bestellnummer und Anliegen; das hilft dem Team bei der Zuordnung.";
+      return "Ich kann bei Lieferung, Rücksendung, Zahlung, Produktfragen und Reklamationen erste Hinweise geben. Worum geht es genau? Wenn du keine Lösung findest, nutze das Kontaktformular im Bereich „Noch keine Lösung gefunden?“";
+    }
+    document.getElementById("chatForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) { chatInput.focus(); return; }
+      addBubble(text, "user"); chatInput.value = "";
+      window.setTimeout(() => addBubble(getReply(text)), 250);
+    });
+    document.getElementById("suggestions").addEventListener("click", event => {
+      if (!event.target.matches("button")) return;
+      chatInput.value = event.target.textContent;
+      document.getElementById("chatForm").requestSubmit();
+    });
+
+    // Blätterbares Mini-Handbuch.
+    const guide = [
+      ["🧵", "Vor dem Training prüfen", "Untersuche das Band auf Risse, spröde Stellen oder starke Abnutzung. Bei sichtbaren Schäden nicht weiterverwenden."],
+      ["🪢", "Sicher befestigen", "Befestige das Band nur an einem stabilen, dafür geeigneten Punkt. Achte darauf, dass es nicht über scharfe Kanten läuft."],
+      ["🧍", "Kontrolliert trainieren", "Starte mit geringer Spannung und kontrollierten Bewegungen. Halte Gesicht und andere Personen außerhalb der Zugrichtung."]
+    ];
+    let guideIndex = 0;
+    function renderGuide() {
+      const [icon,title,copy] = guide[guideIndex];
+      document.getElementById("guideSteps").innerHTML = `<article class="step-card"><div class="step-art" aria-hidden="true">${icon}</div><div class="step-copy"><h3>${title}</h3><p>${copy}</p></div></article>`;
+      document.getElementById("stepCount").textContent = `Schritt ${guideIndex + 1} von ${guide.length}`;
+      document.getElementById("prevStep").disabled = guideIndex === 0;
+      document.getElementById("nextStep").disabled = guideIndex === guide.length - 1;
+    }
+    document.getElementById("prevStep").addEventListener("click", () => { if (guideIndex > 0) guideIndex--; renderGuide(); });
+    document.getElementById("nextStep").addEventListener("click", () => { if (guideIndex < guide.length - 1) guideIndex++; renderGuide(); });
+    renderGuide();
+
+    // Kurze animierte Text-/Illustrationssequenz, kein externes Video.
+    const videoFrames = [
+      ["🔍", "Prüfe das Band auf Risse und Abnutzung."],
+      ["🪢", "Befestige es sicher und fern von scharfen Kanten."],
+      ["🏃", "Beginne mit geringer Spannung und kontrollierten Bewegungen."]
+    ];
+    let frame = 0, timer;
+    function showFrame() {
+      document.getElementById("videoIllustration").textContent = videoFrames[frame][0];
+      document.getElementById("videoCaption").textContent = videoFrames[frame][1];
+      document.getElementById("videoCount").textContent = `${frame + 1} / ${videoFrames.length}`;
+    }
+    document.getElementById("videoPlay").addEventListener("click", () => {
+      const stage = document.getElementById("videoStage");
+      stage.classList.add("show"); frame = 0; showFrame();
+      clearInterval(timer);
+      timer = setInterval(() => { frame = (frame + 1) % videoFrames.length; showFrame(); }, 2400);
+      stage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    document.getElementById("videoNext").addEventListener("click", () => { frame = (frame + 1) % videoFrames.length; showFrame(); });
+    document.getElementById("videoPrev").addEventListener("click", () => { frame = (frame - 1 + videoFrames.length) % videoFrames.length; showFrame(); });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
